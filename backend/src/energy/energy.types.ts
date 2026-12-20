@@ -16,7 +16,7 @@ export type Interval = {
 export type Day = {
   date: string;
   average_generation_mix: Energy[];
-  average_clean_share: number;
+  average_clean_share: number | null;
   available_intervals: number;
   is_data_complete: boolean;
 };
