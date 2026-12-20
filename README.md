@@ -96,28 +96,51 @@ cd SpyroSoft-Recruitment-Task
 
 ### 2. Configure the database
 
-Create a PostgreSQL database in Neon.
+1. Create a PostgreSQL database using [Neon](https://neon.tech/).
+2. Copy your database connection string from the Neon dashboard.
+3. Create a `.env` file in the `backend/` directory.
+4. Add your connection string:
 
-Configure the database connection using the environment variable expected by the backend database configuration.
+```env
+DATABASE_URL=your_neon_connection_string
+```
 
-Apply the SQL migration files from `backend/src/database/migrations/` in the correct order using your PostgreSQL client or the Neon SQL Editor.
+5. Apply the SQL migration files from `backend/src/database/migrations/` in the correct order using the Neon SQL Editor or another PostgreSQL client.
 
-The database schema includes charging stations and reservations. The project also includes demo charging station data.
+The migrations create the required database tables, constraints, and demo charging station data.
 
-Do not commit your database credentials or `.env` files.
+**Important:** Keep your `.env` file private. Never commit database credentials or environment files to Git.
 
 ### 3. Start the backend
+
+Open a terminal:
 
 ```bash
 cd backend
 npm install
 npm run build
-node dist/index.js
+npm start
 ```
 
 The backend runs at:
 
 `http://localhost:3000`
+
+#### Development mode
+
+For automatic recompilation and server restarts, use two terminals:
+
+Terminal 1:
+
+```bash
+npm run dev
+```
+
+Terminal 2:
+
+```bash
+npm run start:dev
+```
 
 ### 4. Start the frontend
 
@@ -139,7 +162,13 @@ The frontend uses the Vite development proxy to forward `/api` requests to the b
 
 ```bash
 cd backend
-npm test -- --run
+npm test
+```
+
+Run tests in watch mode:
+
+```bash
+npm run test:watch
 ```
 
 ### Frontend
@@ -241,3 +270,11 @@ Beyond the core functionality, the project includes:
 | GET    | `/api/reservations`         | Retrieve the client's reservations   |
 | POST   | `/api/reservations`         | Create a reservation                 |
 | DELETE | `/api/reservations/:id`     | Cancel a reservation                 |
+
+## Future Improvements
+
+- More comprehensive integration and end-to-end tests.
+- Runtime validation of external API responses.
+- Stronger reservation ownership and authentication mechanisms.
+- Improved reservation availability checking.
+- Additional error reporting and monitoring.

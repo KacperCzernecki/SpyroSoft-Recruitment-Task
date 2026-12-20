@@ -28,14 +28,18 @@ export function getOrCreateClientId(
   res: ServerResponse,
 ): string {
   const clientIdFromCookie = getClientIdFromCookie(req);
+
   if (clientIdFromCookie !== undefined) {
     return clientIdFromCookie;
   }
 
   const uuid = randomUUID();
+
+  const secure = process.env.NODE_ENV === "production" ? "; Secure" : "";
+
   res.setHeader(
     "Set-Cookie",
-    `client_id=${uuid}; HttpOnly; Path=/; Max-Age=3600; SameSite=Lax`, //Add Secure on production
+    `client_id=${uuid}; HttpOnly; Path=/; Max-Age=2592000; SameSite=Lax${secure}`,
   );
 
   return uuid;
