@@ -18,15 +18,16 @@ export default async function getDailyEnergySummary(
   ) {
     throw new Error("Invalid dates");
   }
+
   const millisecondsPerDay = 24 * 60 * 60 * 1000;
   const numberOfDays = Math.max(
     1,
-    Math.ceil((endDate.getTime() - utcStart.getTime()) / millisecondsPerDay),
+    Math.ceil((utcEnd.getTime() - utcStart.getTime()) / millisecondsPerDay),
   );
 
   const data = await getGenerationData(
-    startDate.toISOString(),
-    endDate.toISOString(),
+    utcStart.toISOString(),
+    utcEnd.toISOString(),
   );
 
   const intervals = data.data.filter((interval) => {
@@ -34,7 +35,7 @@ export default async function getDailyEnergySummary(
     const intervalEnd = new Date(interval.to).getTime();
 
     return (
-      intervalStart >= startDate.getTime() && intervalEnd <= endDate.getTime()
+      intervalStart >= utcStart.getTime() && intervalEnd <= utcEnd.getTime()
     );
   });
 

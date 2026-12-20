@@ -5,6 +5,7 @@ export default async function getDailyEnergySummaryController(
   req: IncomingMessage,
   res: ServerResponse,
 ): Promise<void> {
+  res.setHeader("Content-Type", "application/json");
   if (req.url === undefined) {
     res.statusCode = 400;
     res.end();
@@ -33,11 +34,9 @@ export default async function getDailyEnergySummaryController(
   }
   try {
     const data = await getDailyEnergySummary(dateFrom, dateTo);
-    res.setHeader("Content-Type", "application/json");
     res.statusCode = 200;
     res.end(JSON.stringify(data));
   } catch {
-    res.setHeader("Content-Type", "application/json");
     res.statusCode = 502;
     res.end(JSON.stringify({ message: "An error occurred" }));
   }
