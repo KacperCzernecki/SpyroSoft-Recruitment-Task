@@ -21,10 +21,16 @@ export function isCreateReservationInput(
     if (
       Number.isNaN(endTime.getTime()) ||
       Number.isNaN(startTime.getTime()) ||
-      startTime.getTime() < Date.now()
+      startTime.getUTCMinutes() % 30 !== 0 ||
+      endTime.getUTCMinutes() % 30 !== 0 ||
+      startTime.getUTCSeconds() !== 0 ||
+      endTime.getUTCSeconds() !== 0 ||
+      startTime.getUTCMilliseconds() !== 0 ||
+      endTime.getUTCMilliseconds() !== 0
     ) {
       return false;
     }
+
     const timeDiff = endTime.getTime() - startTime.getTime();
 
     if (
