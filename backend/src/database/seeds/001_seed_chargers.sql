@@ -1,0 +1,2 @@
+INSERT INTO chargers (name, location, power_kw)
+VALUES ('CHARGER A', 'LONDON/GREENWICH', 7.4), ('CHARGER B', 'LONDON/BRENT', 6.7), ('CHARGER C', 'LONDON/KINGSTON', 4.2)

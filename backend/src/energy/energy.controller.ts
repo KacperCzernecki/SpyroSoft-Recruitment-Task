@@ -22,12 +22,11 @@ export default async function getDailyEnergySummaryController(
   const dateFrom = new Date(from);
   const dateTo = new Date(to);
 
-  if (Number.isNaN(dateFrom.getTime()) || Number.isNaN(dateTo.getTime())) {
-    res.statusCode = 400;
-    res.end();
-    return;
-  }
-  if (dateFrom.getTime() >= dateTo.getTime()) {
+  if (
+    Number.isNaN(dateFrom.getTime()) ||
+    Number.isNaN(dateTo.getTime()) ||
+    dateFrom.getTime() >= dateTo.getTime()
+  ) {
     res.statusCode = 400;
     res.end();
     return;
