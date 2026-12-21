@@ -9,7 +9,8 @@
       "root": "backend/",
       "entrypoint": "api/[...path].ts",
       "devCommand": "npx tsx watch src/index.ts",
-      "buildCommand": "npm run build"
+      "buildCommand": "npm run build",
+      "outputDirectory": "."
     }
   },
   "rewrites": [
